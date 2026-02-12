@@ -1,0 +1,122 @@
+/* Basic Reset and Layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: monospace;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #E9F1FA; /* Light background */
+}
+
+/* Container */
+.container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+    background: #00ABE4; /* Blue background */
+    padding: 40px 60px;
+    border-radius: 10px; /* Rounded corners */
+}
+
+/* Heading */
+h2 {
+    font-size: 3em;
+    color: #FFFFFF; /* White text */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Reset Button */
+.reset {
+    padding: 15px 20px;
+    color: #00ABE4; /* Blue text */
+    background: #FFFFFF; /* White background */
+    border: none;
+    font-size: 1.5em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px; /* Rounded corners */
+    transition: background 0.3s, color 0.3s;
+}
+
+.reset:focus {
+    color: #FFFFFF; /* White text on focus */
+    background: #00ABE4; /* Blue background on focus */
+}
+
+/* Game Container */
+.game {
+    width: 430px;
+    height: 430px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    transform-style: preserve-3d;
+    perspective: 500px;
+}
+
+/* Game Boxes */
+.item {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    background: #FFFFFF; /* White background */
+    border: 1px solid #E9F1FA; /* Light border */
+    transform: rotateY(180deg);
+    transition: transform 0.25s;
+    border-radius: 5px; /* Rounded corners */
+}
+
+.item.boxOpen {
+    transform: rotateY(0deg);
+}
+
+.item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #00ABE4; /* Blue background for closed boxes */
+    transition: 0.25s;
+    backface-visibility: hidden;
+}
+
+.item.boxOpen::after,
+.item.boxMatch::after {
+    transform: rotateY(180deg);
+    visibility: hidden; /* Hide the background when the box is open or matched */
+}
+
+/* Moves Display */
+.moves {
+    font-size: 18px;
+    color: #FFFFFF; /* White text */
+    margin-bottom: 20px; /* Adjust margin as needed */
+}
+
+/* Timer Display */
+.timer {
+    font-size: 24px;
+    color: #FFFFFF; /* White text color */
+    background-color: #00ABE4; /* Blue background for timer */
+    padding: 10px 20px;
+    border-radius: 5px; /* Rounded corners */
+    border: 2px solid #E9F1FA; /* Light border for contrast */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Subtle shadow for better visibility */
+    margin-bottom: 20px; /* Space between timer and game */
+    font-weight: 600; /* Make the font weight bold */
+}
